@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Arial,Helvetica,sans-serif">
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#334155"/></marker></defs>
+<rect width="1200" height="640" fill="#f8fafc"/>
+<text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Cloud IDS: Defense-in-Depth Architecture (AWS us-east-1)</text>
+<rect x="30" y="70" width="190" height="130" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="125" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#7f1d1d">IDS-Attacker</text>
+<text x="125" y="130" text-anchor="middle" font-size="14" fill="#7f1d1d">EC2 t3.micro · Ubuntu</text>
+<text x="125" y="155" text-anchor="middle" font-size="14" fill="#7f1d1d">nmap -sS -p 1-65535 -T4 -A</text>
+<rect x="300" y="70" width="520" height="330" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="560" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">IDS-Target · EC2 t3.medium · LabRole</text>
+<rect x="320" y="120" width="140" height="70" rx="8" fill="#fff" stroke="#0369a1"/><text x="390" y="150" text-anchor="middle" font-size="16" font-weight="700">Suricata</text><text x="390" y="172" text-anchor="middle" font-size="13">iface ens5 · local.rules</text>
+<rect x="490" y="135" width="100" height="40" rx="8" fill="#fff" stroke="#0369a1"/><text x="540" y="160" text-anchor="middle" font-size="14">fast.log</text>
+<rect x="620" y="120" width="170" height="70" rx="8" fill="#fff" stroke="#0369a1"/><text x="705" y="150" text-anchor="middle" font-size="16" font-weight="700">CloudWatch Agent</text><text x="705" y="172" text-anchor="middle" font-size="13">tails fast.log</text>
+<rect x="620" y="225" width="170" height="70" rx="8" fill="#fff" stroke="#0369a1"/><text x="705" y="255" text-anchor="middle" font-size="16" font-weight="700">Grafana</text><text x="705" y="277" text-anchor="middle" font-size="13">port 3000</text>
+<text x="500" y="360" text-anchor="middle" font-size="14" fill="#0c4a6e">Layer 2: host-based Deep Packet Inspection</text>
+<rect x="300" y="430" width="860" height="180" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<text x="730" y="458" text-anchor="middle" font-size="16" font-weight="700" fill="#064e3b">Layer 1: cloud-native pipeline (agentless)</text>
+<rect x="320" y="480" width="150" height="70" rx="8" fill="#fff" stroke="#047857"/><text x="395" y="508" text-anchor="middle" font-size="15" font-weight="700">VPC Flow Logs</text><text x="395" y="530" text-anchor="middle" font-size="13">+ CloudTrail</text>
+<rect x="520" y="480" width="150" height="70" rx="8" fill="#fff" stroke="#047857"/><text x="595" y="512" text-anchor="middle" font-size="16" font-weight="700">GuardDuty</text><text x="595" y="532" text-anchor="middle" font-size="13">Recon:EC2/Portscan</text>
+<rect x="720" y="480" width="150" height="70" rx="8" fill="#fff" stroke="#047857"/><text x="795" y="512" text-anchor="middle" font-size="16" font-weight="700">EventBridge</text><text x="795" y="532" text-anchor="middle" font-size="13">GuardDuty Finding rule</text>
+<rect x="915" y="480" width="100" height="70" rx="8" fill="#fff" stroke="#047857"/><text x="965" y="512" text-anchor="middle" font-size="16" font-weight="700">SNS</text><text x="965" y="532" text-anchor="middle" font-size="13">IDS-Alerts</text>
+<rect x="1035" y="480" width="115" height="70" rx="8" fill="#fef9c3" stroke="#a16207"/><text x="1092" y="520" text-anchor="middle" font-size="14" font-weight="700">Admin email</text>
+<rect x="880" y="120" width="270" height="80" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/><text x="1015" y="153" text-anchor="middle" font-size="16" font-weight="700" fill="#581c87">CloudWatch Logs</text><text x="1015" y="177" text-anchor="middle" font-size="13" fill="#581c87">log group: Suricata-Logs · NetworkIn metric</text>
+<g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)">
+<path d="M220 135 H300"/><path d="M460 155 H490"/><path d="M590 155 H620"/><path d="M790 155 H880"/><path d="M1015 200 V260 H790"/>
+<path d="M470 515 H520"/><path d="M670 515 H720"/><path d="M870 515 H915"/><path d="M1015 515 H1035"/>
+<path d="M125 200 V415 H320 V480" stroke-dasharray="6 5"/>
+</g>
+<text x="236" y="125" font-size="12" fill="#334155">TCP SYN</text>
+<text x="1015" y="290" text-anchor="middle" font-size="13" fill="#581c87">queried by Grafana (CloudWatch data source)</text>
+</svg>

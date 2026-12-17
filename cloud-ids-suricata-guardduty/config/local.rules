@@ -1,0 +1,3 @@
+# Custom rule: detect aggressive TCP SYN scans against the target host.
+# Replace 172.31.86.190 with the private IP of your IDS-Target instance.
+alert tcp any any -> 172.31.86.190 any (msg:"SERANGAN NMAP TERDETEKSI!"; flags:S; threshold: type limit, track by_src, count 5, seconds 10; sid:1000001; rev:2;)
